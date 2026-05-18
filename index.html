@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Angels.com | Elite Web Architecture & Full-Funnel Digital Marketing</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Syne (headers) & Inter (body text) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Syne:wght@500;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom Styles and Styling Configurations -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Syne', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            deep: '#070A13',
+                            card: '#0F1524',
+                            border: '#1F2E4D',
+                            accent: '#6366F1',
+                            glow: '#A855F7',
+                            pink: '#EC4899'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #070A13;
+            color: #F3F4F6;
+        }
+        .text-gradient {
+            background: linear-gradient(135deg, #818CF8 0%, #C084FC 50%, #F472B6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .glow-effect {
+            box-shadow: 0 0 30px rgba(99, 102, 241, 0.15);
+        }
+        .card-hover:hover {
+            transform: translateY(-6px);
+            border-color: rgba(168, 85, 247, 0.4);
+            box-shadow: 0 10px 30px -10px rgba(99, 102, 241, 0.3);
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #070A13;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1F2E4D;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #6366F1;
+        }
+    </style>
+</head>
+<body class="overflow-x-hidden">
+
+    <!-- Sticky Navigation Bar -->
+    <nav class="fixed top-0 left-0 w-full z-50 bg-brand-deep/80 backdrop-blur-md border-b border-brand-border/40 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-6 lg:px-12 py-4 flex items-center justify-between">
+            <!-- Brand Logo -->
+            <a href="#home" class="flex items-center space-x-3 group">
+                <div class="relative w-10 h-10 flex items-center justify-center rounded-xl bg-gradient-to-tr from-brand-accent to-brand-glow text-white font-bold shadow-lg shadow-brand-accent/20">
+                    <!-- Geometric Angel Wing SVG -->
+                    <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+                    </svg>
+                </div>
+                <span class="font-display font-bold text-2xl tracking-tight text-white group-hover:text-gradient transition-all duration-300">angels<span class="text-brand-accent">.com</span></span>
+            </a>
+
+            <!-- Desktop Navigation Links -->
+            <div class="hidden md:flex items-center space-x-8">
+                <a href="#home" class="text-gray-300 hover:text-white transition-colors duration-200 text-sm font-medium tracking-wide">Home</a>
+                <a href="#about" class="text-gray-300 hover:text-white transition-colors duration-200 text-sm font-medium tracking-wide">About Us</a>
+                <a href="#services" class="text-gray-300 hover:text-white transition-colors duration-200 text-sm font-medium tracking-wide">Services & Pricing</a>
+                <a href="#testimonials" class="text-gray-300 hover:text-white transition-colors duration-200 text-sm font-medium tracking-wide">Testimonials</a>
+                <a href="#contact" class="text-gray-300 hover:text-white transition-colors duration-200 text-sm font-medium tracking-wide">Contact</a>
+            </div>
+
+            <!-- CTA Desktop Button -->
+            <div class="hidden md:block">
+                <a href="#contact" class="relative inline-flex items-center justify-center px-6 py-2.5 overflow-hidden font-medium text-white transition duration-300 ease-out border-2 border-brand-accent rounded-full shadow-md group">
+                    <span class="absolute inset-0 flex items-center justify-center w-full h-full text-white duration-300 -translate-x-full bg-brand-accent group-hover:translate-x-0 ease">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                    </span>
+                    <span class="absolute flex items-center justify-center w-full h-full text-white transition-all duration-300 transform group-hover:translate-x-full ease">Launch Project</span>
+                    <span class="relative opacity-0">Launch Project</span>
+                </a>
+            </div>
+
+            <!-- Mobile Hamburger Menu Button -->
+            <button class="md:hidden text-gray-300 hover:text-white focus:outline-none" id="mobile-menu-btn" aria-label="Toggle Navigation Menu">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path id="hamburger-icon" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Mobile Drawer Navigation Menu -->
+        <div class="hidden md:hidden bg-brand-deep border-b border-brand-border/60 px-6 py-6" id="mobile-drawer">
+            <div class="flex flex-col space-y-4">
+                <a href="#home" class="text-gray-300 hover:text-white text-lg font-medium py-1 border-b border-brand-border/20 transition-colors" onclick="toggleMenu()">Home</a>
+                <a href="#about" class="text-gray-300 hover:text-white text-lg font-medium py-1 border-b border-brand-border/20 transition-colors" onclick="toggleMenu()">About Us</a>
+                <a href="#services" class="text-gray-300 hover:text-white text-lg font-medium py-1 border-b border-brand-border/20 transition-colors" onclick="toggleMenu()">Services & Pricing</a>
+                <a href="#testimonials" class="text-gray-300 hover:text-white text-lg font-medium py-1 border-b border-brand-border/20 transition-colors" onclick="toggleMenu()">Testimonials</a>
+                <a href="#contact" class="text-gray-300 hover:text-white text-lg font-medium py-1 border-b border-brand-border/20 transition-colors" onclick="toggleMenu()">Contact</a>
+                <a href="#contact" class="inline-block text-center bg-gradient-to-r from-brand-accent to-brand-glow text-white py-3 rounded-xl font-bold transition duration-300 shadow-md" onclick="toggleMenu()">Launch Project</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative min-h-screen flex items-center justify-center pt-32 pb-20 px-6 lg:px-12 overflow-hidden">
+        <!-- Abstract Glow Backdrops -->
+        <div class="absolute top-1/4 left-1/12 w-[350px] h-[350px] bg-brand-accent/20 rounded-full blur-[120px] pointer-events-none"></div>
+        <div class="absolute bottom-1/4 right-1/12 w-[400px] h-[400px] bg-brand-glow/15 rounded-full blur-[140px] pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center relative z-10">
+            <!-- Hero Copywriting Context -->
+            <div class="lg:col-span-7 flex flex-col space-y-6 text-left">
+                <div class="inline-flex items-center space-x-2 bg-brand-border/30 border border-brand-border/60 rounded-full px-4 py-1.5 w-fit">
+                    <span class="flex h-2 w-2 relative">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-2 w-2 bg-green-500"></span>
+                    </span>
+                    <span class="text-xs font-semibold tracking-wider text-indigo-300 uppercase">Now Scaling High-Growth Brands</span>
+                </div>
+                
+                <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl xl:text-7xl leading-tight tracking-tight text-white">
+                    We Engineer Digital <br>
+                    <span class="text-gradient">Ascendance.</span>
+                </h1>
+                
+                <p class="text-gray-400 text-lg sm:text-xl max-w-xl leading-relaxed font-light">
+                    From meticulous cognitive content brainstorming to masterfully coded web deployment and hyper-optimized search & social ad campaigns—we build architectures that dominate markets.
+                </p>
+
+                <!-- Dual Calls To Action -->
+                <div class="flex flex-col sm:flex-row items-stretch sm:items-center space-y-4 sm:space-y-0 sm:space-x-5 pt-4">
+                    <a href="#contact" class="px-8 py-4 text-center rounded-xl bg-gradient-to-r from-brand-accent to-brand-glow hover:from-brand-glow hover:to-brand-accent text-white font-bold transition-all duration-300 transform hover:scale-[1.03] shadow-lg shadow-brand-accent/20">
+                        Propel Your Brand <i class="fa-solid fa-arrow-right ml-2 text-sm"></i>
+                    </a>
+                    <a href="#services" class="px-8 py-4 text-center rounded-xl bg-brand-card hover:bg-brand-border/50 border border-brand-border text-gray-300 hover:text-white font-semibold transition-all duration-300">
+                        Analyze Services & Rates
+                    </a>
+                </div>
+            </div>
+
+            <!-- Interactive Aesthetic Isometric Display -->
+            <div class="lg:col-span-5 relative flex justify-center items-center">
+                <div class="relative w-full max-w-[450px] aspect-square rounded-3xl bg-gradient-to-br from-brand-border/30 to-brand-card p-6 border border-brand-border/50 glow-effect overflow-hidden">
+                    <div class="absolute inset-0 bg-[radial-gradient(#1e2e4d_1px,transparent_1.5px)] [background-size:16px_16px] opacity-40"></div>
+                    <div class="relative h-full flex flex-col justify-between">
+                        <!-- Simulated Agency Interface -->
+                        <div class="flex items-center justify-between border-b border-brand-border/40 pb-4">
+                            <div class="flex items-center space-x-2">
+                                <span class="w-3 h-3 rounded-full bg-red-500"></span>
+                                <span class="w-3 h-3 rounded-full bg-yellow-500"></span>
+                                <span class="w-3 h-3 rounded-full bg-green-500"></span>
+                            </div>
+                            <span class="text-xs text-indigo-300 font-mono tracking-wider">angels_optimizer_v3.6</span>
+                        </div>
+                        
+                        <!-- Visual Mockup Content: Live Performance Gauge -->
+                        <div class="my-auto space-y-6">
+                            <div class="p-4 rounded-xl bg-brand-deep/60 border border-brand-border/30 backdrop-blur-sm">
+                                <div class="flex justify-between items-center mb-2">
+                                    <span class="text-sm font-semibold text-gray-300">Google Ads Conversion Yield</span>
+                                    <span class="text-xs text-green-400 font-bold font-mono">+348% ROI</span>
+                                </div>
+                                <div class="w-full bg-brand-deep h-2 rounded-full overflow-hidden">
+                                    <div class="bg-gradient-to-r from-brand-accent to-brand-glow h-full rounded-full" style="width: 87%"></div>
+                                </div>
+                            </div>
+                            
+                            <div class="p-4 rounded-xl bg-brand-deep/60 border border-brand-border/30 backdrop-blur-sm">
+                                <div class="flex justify-between items-center mb-2">
+                                    <span class="text-sm font-semibold text-gray-300">Lighthouse SEO Audit</span>
+                                    <span class="text-xs text-brand-glow font-bold font-mono">100 / 100</span>
+                                </div>
+                                <div class="w-full bg-brand-deep h-2 rounded-full overflow-hidden">
+                                    <div class="bg-gradient-to-r from-brand-glow to-brand-pink h-full rounded-full" style="width: 100%"></div>
+                                </div>
+                            </div>
+
+                            <div class="p-4 rounded-xl bg-brand-deep/60 border border-brand-border/30 backdrop-blur-sm">
+                                <div class="flex justify-between items-center mb-2">
+                                    <span class="text-sm font-semibold text-gray-300">Social Reach Scaling</span>
+                                    <span class="text-xs text-blue-400 font-bold font-mono">3.4M Impressions</span>
+                                </div>
+                                <div class="w-full bg-brand-deep h-2 rounded-full overflow-hidden">
+                                    <div class="bg-gradient-to-r from-indigo-500 to-blue-400 h-full rounded-full" style="width: 74%"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flex justify-between items-center pt-4 border-t border-brand-border/30 text-[10px] text-gray-500 font-mono">
+                            <span>COGNITIVE RESEARCH ACTIVE</span>
+                            <span>SYS_READY_OK</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Metrics Section -->
+    <section class="py-12 bg-brand-deep border-y border-brand-border/30 relative z-20">
+        <div class="max-w-7xl mx-auto px-6 lg:px-12">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+                <div>
+                    <h3 class="font-display font-extrabold text-3xl md:text-4xl text-gradient">$12.4M+</h3>
+                    <p class="text-xs text-gray-400 uppercase tracking-widest mt-2 font-medium">Ad Revenue Generated</p>
+                </div>
+                <div>
+                    <h3 class="font-display font-extrabold text-3xl md:text-4xl text-gradient">350+</h3>
+                    <p class="text-xs text-gray-400 uppercase tracking-widest mt-2 font-medium">Deployments Managed</p>
+                </div>
+                <div>
+                    <h3 class="font-display font-extrabold text-3xl md:text-4xl text-gradient">99.4%</h3>
+                    <p class="text-xs text-gray-400 uppercase tracking-widest mt-2 font-medium">Lighthouse Rating Avg</p>
+                </div>
+                <div>
+                    <h3 class="font-display font-extrabold text-3xl md:text-4xl text-gradient">100%</h3>
+                    <p class="text-xs text-gray-400 uppercase tracking-widest mt-2 font-medium">Data-Driven Execution</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Us Section -->
+    <section id="about" class="py-24 relative overflow-hidden">
+        <!-- Abstract Glow -->
+        <div class="absolute top-1/2 right-0 w-[300px] h-[300px] bg-brand-accent/10 rounded-full blur-[100px] pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-6 lg:px-12 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
+                
+                <!-- Graphic Image Grid -->
+                <div class="lg:col-span-5 grid grid-cols-2 gap-4">
+                    <div class="space-y-4">
+                        <img src="https://images.unsplash.com/photo-1551434678-e076c223a692?q=80&w=600&auto=format&fit=crop" onerror="this.src='https://placehold.co/600x800/0f1524/ffffff?text=Strategy'" class="rounded-2xl shadow-xl border border-brand-border/40 w-full object-cover aspect-[4/5] filter grayscale hover:grayscale-0 transition-all duration-500" alt="Brainstorming Session">
+                        <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=600&auto=format&fit=crop" onerror="this.src='https://placehold.co/600x800/0f1524/ffffff?text=Design'" class="rounded-2xl shadow-xl border border-brand-border/40 w-full object-cover aspect-square filter grayscale hover:grayscale-0 transition-all duration-500" alt="Creative Interface Design">
+                    </div>
+                    <div class="space-y-4 pt-8">
+                        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=600&auto=format&fit=crop" onerror="this.src='https://placehold.co/600x800/0f1524/ffffff?text=Optimization'" class="rounded-2xl shadow-xl border border-brand-border/40 w-full object-cover aspect-square filter grayscale hover:grayscale-0 transition-all duration-500" alt="Conversion Optimizations">
+                        <img src="https://images.unsplash.com/photo-1542744094-3a31f103e35f?q=80&w=600&auto=format&fit=crop" onerror="this.src='https://placehold.co/600x800/0f1524/ffffff?text=Execution'" class="rounded-2xl shadow-xl border border-brand-border/40 w-full object-cover aspect-[4/5] filter grayscale hover:grayscale-0 transition-all duration-500" alt="Google and Meta Ad Strategy">
+                    </div>
+                </div>
+
+                <!-- Scholarly and Sophisticated Content Layout -->
+                <div class="lg:col-span-7 flex flex-col space-y-6">
+                    <span class="text-sm font-bold tracking-widest text-brand-accent uppercase">Institutional Philosophy</span>
+                    <h2 class="font-display font-bold text-3xl sm:text-4xl text-white">
+                        Cognitive Research-Driven Architecture <br>&amp; Digital Transcendence.
+                    </h2>
+                    
+                    <div class="h-1 w-20 bg-gradient-to-r from-brand-accent to-brand-glow rounded"></div>
+                    
+                    <p class="text-gray-400 text-base leading-relaxed font-light">
+                        At <span class="text-white font-semibold">Angels.com</span>, we reject the superficial assumptions that dominate standard marketing methodologies. Instead, we approach digital expansion as an exact science. Our architectural framework operates at the intersection of quantitative market research, empirical content synthesis, masterfully coded deployments, and hyper-targeted advertising.
+                    </p>
+                    
+                    <p class="text-gray-400 text-base leading-relaxed font-light">
+                        Every digital artifact we build—whether an immersive corporate portfolio or an enterprise-grade e-commerce ecosystem—undergoes an intensive structural lifecycle. We isolate high-yield search intents, blueprint optimized cognitive pathways, execute flawless codebase builds, and optimize down to the millisecond to generate unparalleled marketplace dominance.
+                    </p>
+
+                    <!-- Core Tenets -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-4">
+                        <div class="flex items-start space-x-3">
+                            <span class="flex items-center justify-center w-8 h-8 rounded-lg bg-brand-accent/10 border border-brand-accent/30 text-brand-accent">
+                                <i class="fa-solid fa-brain text-xs"></i>
+                            </span>
+                            <div>
+                                <h4 class="text-white font-semibold text-sm">Empirical Research</h4>
+                                <p class="text-xs text-gray-500 mt-1">Deep market-vertical data isolation before writing a single line of text or code.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start space-x-3">
+                            <span class="flex items-center justify-center w-8 h-8 rounded-lg bg-brand-glow/10 border border-brand-glow/30 text-brand-glow">
+                                <i class="fa-solid fa-code text-xs"></i>
+                            </span>
+                            <div>
+                                <h4 class="text-white font-semibold text-sm">Premium Execution</h4>
+                                <p class="text-xs text-gray-500 mt-1">Statically served, perfectly responsive, ultra-optimized single/multi-page ecosystems.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Services & Pricing Section -->
+    <section id="services" class="py-24 bg-brand-deep relative z-30 border-t border-brand-border/40">
+        <div class="absolute top-1/4 left-1/3 w-[300px] h-[300px] bg-brand-pink/10 rounded-full blur-[100px] pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-6 lg:px-12 relative z-10">
+            <!-- Header Text -->
+            <div class="text-center max-w-2xl mx-auto mb-16 space-y-4">
+                <span class="text-sm font-bold tracking-widest text-brand-accent uppercase">Our Services &amp; Architecture</span>
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-white">Empirically Structured Pricing</h2>
+                <p class="text-gray-400 text-sm sm:text-base font-light">
+                    Uncompromising quality, meticulous research, and transparent market-competitive rates tailored for accelerated scaling.
+                </p>
+            </div>
+
+            <!-- Services Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <!-- Service Card 1 -->
+                <div class="bg-brand-card/60 backdrop-blur-md rounded-2xl p-8 border border-brand-border/40 card-hover transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-6">
+                            <div class="w-12 h-12 flex items-center justify-center rounded-xl bg-indigo-500/10 border border-indigo-500/30 text-indigo-400">
+                                <i class="fa-solid fa-compass-drafting text-xl"></i>
+                            </div>
+                            <span class="text-xs font-semibold tracking-wider text-indigo-400 uppercase bg-indigo-500/15 px-2.5 py-1 rounded-full">Foundation</span>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-white mb-3">Content Strategy &amp; Brainstorming</h3>
+                        <p class="text-gray-400 text-sm font-light leading-relaxed mb-6">
+                            Deep-dive competitive landscape auditing, target audience psychological modeling, architectural map building, and semantic layout blueprinting.
+                        </p>
+                        <ul class="space-y-3 mb-8 text-xs text-gray-400">
+                            <li><i class="fa-solid fa-check text-green-400 mr-2"></i> Comprehensive Competitor Audits</li>
+                            <li><i class="fa-solid fa-check text-green-400 mr-2"></i> Intent-Focused Keyword Silos</li>
+                            <li><i class="fa-solid fa-check text-green-400 mr-2"></i> Content &amp; Design Architecture Maps</li>
+                        </ul>
+                    </div>
+                    <div class="pt-6 border-t border-brand-border/40 mt-auto">
+                        <div class="flex items-baseline mb-4">
+                            <span class="text-2xl font-bold text-white">$499</span>
+                            <span class="text-gray-500 text-xs ml-2">/ One-Time Assessment</span>
+                        </div>
+                        <a href="#contact" class="block text-center py-2.5 rounded-xl border border-brand-accent text-white hover:bg-brand-accent text-sm font-semibold transition-all duration-200">Initiate Strategy</a>
+                    </div>
+                </div>
+
+                <!-- Service Card 2 -->
+                <div class="bg-brand-card/60 backdrop-blur-md rounded-2xl p-8 border border-brand-border/40 card-hover transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-6">
+                            <div class="w-12 h-12 flex items-center justify-center rounded-xl bg-purple-500/10 border border-purple-500/30 text-purple-400">
+                                <i class="fa-solid fa-id-card text-xl"></i>
+                            </div>
+                            <span class="text-xs font-semibold tracking-wider text-purple-400 uppercase bg-purple-500/15 px-2.5 py-1 rounded-full">Premium Build</span>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-white mb-3">Portfolio &amp; Showcase Deployments</h3>
+                        <p class="text-gray-400 text-sm font-light leading-relaxed mb-6">
+                            Bespoke modern static sites optimized to showcase your personal profile, services, agency records, or artistic endeavors with extreme performance scores.
+                        </p>
+                        <ul class="space-y-3 mb-8 text-xs text-gray-400">
+                            <li><i class="fa-solid fa-check text-green-400 mr-2"></i> Custom Visual Design Guidelines</li>
+                            <li><i class="fa-solid fa-check text-green-400 mr-2"></i> 100% Mobile &amp; Tablet Responsive</li>
+                            <li><i class="fa-solid fa-check text-green-400 mr-2"></i> Impeccable Lighthouse Page Speed</li>
+                        </ul>
+                    </div>
+                    <div class="pt-6 border-t border-brand-border/40 mt-auto">
+                        <div class="flex items-baseline mb-4">
+                            <span class="text-gray-500 text-xs mr-1">Starting from</span>
+                            <span class="text-2xl font-bold text-white">$1,499</span>
+                        </div>
+                        <a href="#contact" class="block text-center py-2.5 rounded-xl border border-brand-accent text-white hover:bg-brand-accent text-sm font-semibold transition-all duration-200">Commission Portfolio</a>
+                    </div>
+                </div>
+
+                <!-- Service Card 3 -->
+                <div class="bg-brand-card/60 backdrop-blur-md rounded-2xl p-8 border border-brand-border/40 card-hover transition-all duration-300 flex flex-col justify-between relative overflow-hidden">
+                    <div class="absolute top-0 right-0 bg-brand-accent text-white text-[10px] font-bold tracking-widest uppercase py-1 px-4 rounded-bl-xl">Popular</div>
+                    <div>
+                        <div class="flex items-center justify-between mb-6">
+                            <div class="w-12 h-12 flex items-center justify-center rounded-xl bg-brand-glow/10 border border-brand-glow/30 text-brand-glow">
+                                <i class="fa-solid fa-cart-shopping text-xl"></i>
+                            </div>
+                            <span class="text-xs font-semibold tracking-wider text-brand-glow uppercase bg-brand-glow/15 px-2.5 py-1 rounded-full">Enterprise</span>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-white mb-3">E-Commerce Ecosystems</h3>
+                        <p class="text-gray-400 text-sm font-light leading-relaxed mb-6">
+                            Immersive, transaction-optimized, secure virtual storefronts with robust inventory synchronization, checkout systems, and high-performance payment configurations.
+                        </p>
+                        <ul class="space-y-3 mb-8 text-xs text-gray-400">
+                            <li><i class="fa-solid fa-check text-green-400 mr-2"></i> Fully Managed Secure Systems</li>
+                            <li><i class="fa-solid fa-check text-green-400 mr-2"></i> Multi-Gate Transaction Pipelines</li>
+                            <li><i class="fa-solid fa-check text-green-400 mr-2"></i> Automated Invoice Workflows</li>
+                        </ul>
+                    </div>
+                    <div class="pt-6 border-t border-brand-border/40 mt-auto">
+                        <div class="flex items-baseline mb-4">
+                            <span class="text-gray-500 text-xs mr-1">Starting from</span>
+                            <span class="text-2xl font-bold text-white">$3,499</span>
+                        </div>
+                        <a href="#contact" class="block text-center py-2.5 rounded-xl bg-gradient-to-r from-brand-accent to-brand-glow text-white text-sm font-semibold transition-all duration-200">Deploy Ecosystem</a>
+                    </div>
+                </div>
+
+                <!-- Service Card 4 -->
+                <div class="bg-brand-card/60 backdrop-blur-md rounded-2xl p-8 border border-brand-border/40 card-hover transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-6">
+                            <div class="w-12 h-12 flex items-center justify-center rounded-xl bg-blue-500/10 border border-blue-500/30 text-blue-400">
+                                <i class="fa-solid fa-magnifying-glass-chart text-xl"></i>
+                            </div>
+                            <span class="text-xs font-semibold tracking-wider text-blue-400 uppercase bg-blue-500/15 px-2.5 py-1 rounded-full">Acquisition</span>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-white mb-3">Google Ads PPC Domination</h3>
+                        <p class="text-gray-400 text-sm font-light leading-relaxed mb-6">
+                            Surgical intent targeted setups. Daily optimization scripts, semantic layout landing audits, bidding optimization, and maximum scale acquisition campaigns.
+                        </p>
+                        <ul class="space-y-3 mb-8 text-xs text-gray-400">
+                            <li><i class="fa-solid fa-check text-green-400 mr-2"></i> Custom Script Automated Bids</li>
+                            <li><i class="fa-solid fa-check text-green-400 mr-2"></i> Clear Lead Tracking System</li>
+                            <li><i class="fa-solid fa-check text-green-400 mr-2"></i> Weekly Direct Transparency Audits</li>
+                        </ul>
+                    </div>
+                    <div class="pt-6 border-t border-brand-border/40 mt-auto">
+                        <div class="flex items-baseline mb-4">
+                            <span class="text-2xl font-bold text-white">$799</span>
+                            <span class="text-gray-500 text-xs ml-2">/ Month + Ad Spend</span>
+                        </div>
+                        <a href="#contact" class="block text-center py-2.5 rounded-xl border border-brand-accent text-white hover:bg-brand-accent text-sm font-semibold transition-all duration-200">Acquire Placements</a>
+                    </div>
+                </div>
+
+                <!-- Service Card 5 -->
+                <div class="bg-brand-card/60 backdrop-blur-md rounded-2xl p-8 border border-brand-border/40 card-hover transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-6">
+                            <div class="w-12 h-12 flex items-center justify-center rounded-xl bg-pink-500/10 border border-pink-500/30 text-pink-400">
+                                <i class="fa-brands fa-meta text-xl"></i>
+                            </div>
+                            <span class="text-xs font-semibold tracking-wider text-pink-400 uppercase bg-pink-500/15 px-2.5 py-1 rounded-full">Brand Scaling</span>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-white mb-3">Meta Ads &amp; Social Scaling</h3>
+                        <p class="text-gray-400 text-sm font-light leading-relaxed mb-6">
+                            Premium creative structures across Instagram, Facebook, and unified platforms. Custom behavioral targeted funnels built to maximize audience conversion.
+                        </p>
+                        <ul class="space-y-3 mb-8 text-xs text-gray-400">
+                            <li><i class="fa-solid fa-check text-green-400 mr-2"></i> Multi-Format Retargeting Funnels</li>
+                            <li><i class="fa-solid fa-check text-green-400 mr-2"></i> High-converting Visual Creative Assets</li>
+                            <li><i class="fa-solid fa-check text-green-400 mr-2"></i> Audience Persona Segmentation</li>
+                        </ul>
+                    </div>
+                    <div class="pt-6 border-t border-brand-border/40 mt-auto">
+                        <div class="flex items-baseline mb-4">
+                            <span class="text-2xl font-bold text-white">$599</span>
+                            <span class="text-gray-500 text-xs ml-2">/ Month + Ad Spend</span>
+                        </div>
+                        <a href="#contact" class="block text-center py-2.5 rounded-xl border border-brand-accent text-white hover:bg-brand-accent text-sm font-semibold transition-all duration-200">Scale Social Now</a>
+                    </div>
+                </div>
+
+                <!-- Service Card 6 -->
+                <div class="bg-brand-card/60 backdrop-blur-md rounded-2xl p-8 border border-brand-border/40 card-hover transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-6">
+                            <div class="w-12 h-12 flex items-center justify-center rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400">
+                                <i class="fa-solid fa-gauge-high text-xl"></i>
+                            </div>
+                            <span class="text-xs font-semibold tracking-wider text-emerald-400 uppercase bg-emerald-500/15 px-2.5 py-1 rounded-full">Fine Tuning</span>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-white mb-3">Minute Core Web Optimization</h3>
+                        <p class="text-gray-400 text-sm font-light leading-relaxed mb-6">
+                            Surgical assessment of code-bases. Performance audits, minification optimization, SEO schema configurations, and speed tuning of digital architectures.
+                        </p>
+                        <ul class="space-y-3 mb-8 text-xs text-gray-400">
+                            <li><i class="fa-solid fa-check text-green-400 mr-2"></i> Real User Metrics Benchmarks</li>
+                            <li><i class="fa-solid fa-check text-green-400 mr-2"></i> CSS/JS Execution Optimization</li>
+                            <li><i class="fa-solid fa-check text-green-400 mr-2"></i> Structured Schema Placements</li>
+                        </ul>
+                    </div>
+                    <div class="pt-6 border-t border-brand-border/40 mt-auto">
+                        <div class="flex items-baseline mb-4">
+                            <span class="text-2xl font-bold text-white">$699</span>
+                            <span class="text-gray-500 text-xs ml-2">/ Performance Audit</span>
+                        </div>
+                        <a href="#contact" class="block text-center py-2.5 rounded-xl border border-brand-accent text-white hover:bg-brand-accent text-sm font-semibold transition-all duration-200">Optimize System</a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="py-24 relative overflow-hidden">
+        <div class="absolute bottom-0 right-1/4 w-[250px] h-[250px] bg-brand-glow/10 rounded-full blur-[100px] pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-6 lg:px-12 relative z-10">
+            <!-- Section Header -->
+            <div class="text-center max-w-2xl mx-auto mb-16 space-y-4">
+                <span class="text-sm font-bold tracking-widest text-brand-accent uppercase">Institutional Proof</span>
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white">Client Success Stories</h2>
+                <p class="text-gray-400 text-sm sm:text-base font-light">See what leading brands say about our data-first execution.</p>
+            </div>
+
+            <!-- Testimonials Grid Slider -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                
+                <!-- Review Card 1 -->
+                <div class="bg-brand-card/60 backdrop-blur-md rounded-2xl p-8 border border-brand-border/40 shadow-xl relative">
+                    <div class="flex items-center space-x-1 text-yellow-500 text-xs mb-6">
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                    </div>
+                    <blockquote class="text-gray-300 text-sm italic font-light leading-relaxed mb-6">
+                        "The intellectual approach that Angels.com took with our website content research was stunning. Their custom-built portfolio page layout boosted our inquiry rate by 185% in under 30 days."
+                    </blockquote>
+                    <div class="flex items-center space-x-3 pt-6 border-t border-brand-border/30">
+                        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=150&auto=format&fit=crop" onerror="this.src='https://placehold.co/150x150/0f1524/ffffff?text=Sarah'" class="w-10 h-10 rounded-full object-cover" alt="Sarah Jenkins">
+                        <div>
+                            <cite class="not-italic text-white text-sm font-semibold">Sarah Jenkins</cite>
+                            <span class="block text-gray-500 text-xs">Director of Brand, Apex Dynamics</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review Card 2 -->
+                <div class="bg-brand-card/60 backdrop-blur-md rounded-2xl p-8 border border-brand-border/40 shadow-xl relative">
+                    <div class="flex items-center space-x-1 text-yellow-500 text-xs mb-6">
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                    </div>
+                    <blockquote class="text-gray-300 text-sm italic font-light leading-relaxed mb-6">
+                        "Deploying an e-commerce platform felt daunting, but Angels.com structured everything with microsecond database optimizations. Our Google and Meta campaigns now convert seamlessly."
+                    </blockquote>
+                    <div class="flex items-center space-x-3 pt-6 border-t border-brand-border/30">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=150&auto=format&fit=crop" onerror="this.src='https://placehold.co/150x150/0f1524/ffffff?text=Marcus'" class="w-10 h-10 rounded-full object-cover" alt="Marcus Chen">
+                        <div>
+                            <cite class="not-italic text-white text-sm font-semibold">Marcus Chen</cite>
+                            <span class="block text-gray-500 text-xs">Founder, Nexus Goods Inc.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review Card 3 -->
+                <div class="bg-brand-card/60 backdrop-blur-md rounded-2xl p-8 border border-brand-border/40 shadow-xl relative">
+                    <div class="flex items-center space-x-1 text-yellow-500 text-xs mb-6">
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                    </div>
+                    <blockquote class="text-gray-300 text-sm italic font-light leading-relaxed mb-6">
+                        "The granular core speed optimization they executed literally transformed our metrics. Our search ranking rose almost overnight, dropping our digital acquisition costs dramatically."
+                    </blockquote>
+                    <div class="flex items-center space-x-3 pt-6 border-t border-brand-border/30">
+                        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=150&auto=format&fit=crop" onerror="this.src='https://placehold.co/150x150/0f1524/ffffff?text=Elena'" class="w-10 h-10 rounded-full object-cover" alt="Elena Rostova">
+                        <div>
+                            <cite class="not-italic text-white text-sm font-semibold">Elena Rostova</cite>
+                            <span class="block text-gray-500 text-xs">VP of Performance, Solis Web Solutions</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact & Info Section -->
+    <section id="contact" class="py-24 bg-brand-deep relative z-30 border-t border-brand-border/40">
+        <div class="max-w-7xl mx-auto px-6 lg:px-12">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-16">
+                
+                <!-- GMB / Business Information Panel -->
+                <div class="lg:col-span-5 flex flex-col space-y-8">
+                    <div class="space-y-4">
+                        <span class="text-sm font-bold tracking-widest text-brand-accent uppercase">Let's Connect</span>
+                        <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white">HQ &amp; Business Coordinates</h2>
+                        <p class="text-gray-400 text-sm sm:text-base font-light leading-relaxed">
+                            Stop by our headquarters or schedule an empirical, deep-dive strategy session with our execution leads.
+                        </p>
+                    </div>
+
+                    <div class="space-y-6">
+                        <!-- Location Coordinate -->
+                        <div class="flex items-start space-x-4">
+                            <span class="flex items-center justify-center w-12 h-12 rounded-xl bg-brand-card border border-brand-border/40 text-brand-accent shrink-0">
+                                <i class="fa-solid fa-location-dot"></i>
+                            </span>
+                            <div>
+                                <h4 class="text-sm font-bold text-white uppercase tracking-wider">Agency Coordinates</h4>
+                                <p class="text-gray-400 text-sm mt-1 leading-relaxed">
+                                    777 Seraphim Boulevard, <br>Suite 100, Silicon Valley, CA 94025
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Phone Coordinate -->
+                        <div class="flex items-start space-x-4">
+                            <span class="flex items-center justify-center w-12 h-12 rounded-xl bg-brand-card border border-brand-border/40 text-brand-accent shrink-0">
+                                <i class="fa-solid fa-phone"></i>
+                            </span>
+                            <div>
+                                <h4 class="text-sm font-bold text-white uppercase tracking-wider">Direct Hotline</h4>
+                                <p class="text-gray-400 text-sm mt-1 font-mono tracking-wide">
+                                    +1 (800) 555-ANGE
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Operating Hours -->
+                        <div class="flex items-start space-x-4">
+                            <span class="flex items-center justify-center w-12 h-12 rounded-xl bg-brand-card border border-brand-border/40 text-brand-accent shrink-0">
+                                <i class="fa-solid fa-clock"></i>
+                            </span>
+                            <div class="w-full">
+                                <h4 class="text-sm font-bold text-white uppercase tracking-wider">Standard Execution Hours</h4>
+                                <div class="grid grid-cols-2 gap-x-4 gap-y-1 text-xs text-gray-400 mt-2 max-w-xs font-mono">
+                                    <span>Mon - Fri:</span>
+                                    <span class="text-right">9:00 AM - 6:00 PM</span>
+                                    <span>Saturday:</span>
+                                    <span class="text-right">10:00 AM - 4:00 PM</span>
+                                    <span>Sunday:</span>
+                                    <span class="text-right text-gray-600">Closed (Sabbatical)</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Custom Modern Interactive Form (No alerts allowed) -->
+                <div class="lg:col-span-7 bg-brand-card/40 border border-brand-border/40 p-8 sm:p-10 rounded-3xl relative glow-effect">
+                    <h3 class="font-display font-bold text-2xl text-white mb-6">Initiate Your Scaling Protocol</h3>
+                    
+                    <!-- Response Messages Element -->
+                    <div id="form-feedback" class="hidden mb-6 p-4 rounded-xl text-sm font-medium"></div>
+
+                    <form id="contact-form" class="space-y-6" onsubmit="handleFormSubmission(event)">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                            <div>
+                                <label for="form-name" class="block text-xs font-bold text-gray-400 uppercase tracking-widest mb-2">Corporate Name</label>
+                                <input type="text" id="form-name" required class="w-full bg-brand-deep border border-brand-border/60 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-brand-accent transition-colors duration-200" placeholder="e.g. John Doe">
+                            </div>
+                            <div>
+                                <label for="form-email" class="block text-xs font-bold text-gray-400 uppercase tracking-widest mb-2">Corporate Email</label>
+                                <input type="email" id="form-email" required class="w-full bg-brand-deep border border-brand-border/60 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-brand-accent transition-colors duration-200" placeholder="e.g. john@nexus.com">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="form-service" class="block text-xs font-bold text-gray-400 uppercase tracking-widest mb-2">Required Core Service</label>
+                            <select id="form-service" class="w-full bg-brand-deep border border-brand-border/60 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-brand-accent transition-colors duration-200">
+                                <option value="strategy">Content Brainstorming &amp; Strategy ($499)</option>
+                                <option value="portfolio">Portfolio Deployment ($1,499+)</option>
+                                <option value="ecommerce">E-Commerce Ecosystem Build ($3,499+)</option>
+                                <option value="google-ads">Google Ads PPC Management ($799/mo)</option>
+                                <option value="meta-ads">Meta Ads &amp; Social Scaling ($599/mo)</option>
+                                <option value="optimization">Core Web Fine Tuning ($699)</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="form-message" class="block text-xs font-bold text-gray-400 uppercase tracking-widest mb-2">Architectural Brief</label>
+                            <textarea id="form-message" rows="4" required class="w-full bg-brand-deep border border-brand-border/60 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-brand-accent transition-colors duration-200" placeholder="Briefly describe your digital system requirements and timeline goals..."></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full py-4 rounded-xl bg-gradient-to-r from-brand-accent to-brand-glow hover:from-brand-glow hover:to-brand-accent text-white font-bold transition-all duration-300 transform hover:scale-[1.01] shadow-lg shadow-brand-accent/20">
+                            Transmit Scaling Request <i class="fa-solid fa-paper-plane ml-2 text-xs"></i>
+                        </button>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Section -->
+    <footer class="bg-brand-deep border-t border-brand-border/40 py-16 relative z-30">
+        <div class="max-w-7xl mx-auto px-6 lg:px-12">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-12 pb-12 border-b border-brand-border/20">
+                
+                <!-- Footer Left Brand Details -->
+                <div class="md:col-span-5 space-y-4">
+                    <a href="#home" class="flex items-center space-x-3 group">
+                        <div class="relative w-10 h-10 flex items-center justify-center rounded-xl bg-gradient-to-tr from-brand-accent to-brand-glow text-white font-bold">
+                            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+                            </svg>
+                        </div>
+                        <span class="font-display font-bold text-2xl tracking-tight text-white group-hover:text-gradient transition-all duration-300">angels<span class="text-brand-accent">.com</span></span>
+                    </a>
+                    <p class="text-gray-500 text-xs sm:text-sm max-w-sm leading-relaxed font-light">
+                        Architecting digital empires through scientific content brainstorming, premium custom deployment, and algorithmic ad scaling.
+                    </p>
+                </div>
+
+                <!-- Quick Navigation Links Column -->
+                <div class="md:col-span-4 space-y-4">
+                    <h4 class="text-white text-xs font-bold uppercase tracking-widest">Sitemap Index</h4>
+                    <div class="grid grid-cols-2 gap-2 text-xs text-gray-400">
+                        <a href="#home" class="hover:text-white transition-colors">Home Base</a>
+                        <a href="#about" class="hover:text-white transition-colors">Philosophy</a>
+                        <a href="#services" class="hover:text-white transition-colors">Architecture Rates</a>
+                        <a href="#testimonials" class="hover:text-white transition-colors">Client Reviews</a>
+                        <a href="#contact" class="hover:text-white transition-colors">Get Started</a>
+                    </div>
+                </div>
+
+                <!-- Footer Social Media Links Column -->
+                <div class="md:col-span-3 space-y-4">
+                    <h4 class="text-white text-xs font-bold uppercase tracking-widest">Digital Channels</h4>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 rounded-xl bg-brand-card hover:bg-brand-accent/20 border border-brand-border/60 flex items-center justify-center text-gray-400 hover:text-white transition-all duration-300" aria-label="Connect on Facebook">
+                            <i class="fa-brands fa-facebook-f text-sm"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-xl bg-brand-card hover:bg-brand-accent/20 border border-brand-border/60 flex items-center justify-center text-gray-400 hover:text-white transition-all duration-300" aria-label="Connect on Instagram">
+                            <i class="fa-brands fa-instagram text-sm"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-xl bg-brand-card hover:bg-brand-accent/20 border border-brand-border/60 flex items-center justify-center text-gray-400 hover:text-white transition-all duration-300" aria-label="Connect on LinkedIn">
+                            <i class="fa-brands fa-linkedin-in text-sm"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-xl bg-brand-card hover:bg-brand-accent/20 border border-brand-border/60 flex items-center justify-center text-gray-400 hover:text-white transition-all duration-300" aria-label="Connect on X (Twitter)">
+                            <i class="fa-brands fa-x-twitter text-sm"></i>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Mandatory Bottom Copyright & Developer Linking Line -->
+            <div class="pt-8 flex flex-col items-center justify-center space-y-4 text-center">
+                <p class="text-gray-600 text-[11px] sm:text-xs tracking-wider">
+                    &copy; 2026 Angels.com Digital Marketing. All rights reserved globally.
+                </p>
+                
+                <!-- Mandatory Footer Credit Element -->
+                <div class="text-[11px] sm:text-xs tracking-widest font-mono text-gray-400">
+                    Developed by <a href="https://angels.com" class="text-indigo-400 hover:text-brand-glow hover:underline transition-colors duration-200 font-bold">Angels</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Interactive Scripts Block -->
+    <script>
+        /* Mobile Hamburger Menu Drawer Toggle Functionality */
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileDrawer = document.getElementById('mobile-drawer');
+        const hamburgerIcon = document.getElementById('hamburger-icon');
+
+        function toggleMenu() {
+            mobileDrawer.classList.toggle('hidden');
+            if (mobileDrawer.classList.contains('hidden')) {
+                hamburgerIcon.setAttribute('d', 'M4 6h16M4 12h16M4 18h16');
+            } else {
+                hamburgerIcon.setAttribute('d', 'M6 18L18 6M6 6l12 12');
+            }
+        }
+        mobileMenuBtn.addEventListener('click', toggleMenu);
+
+        /* Dynamically Adjust Header Scroll State Glow & Padding */
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 40) {
+                navbar.classList.add('py-2', 'glow-effect', 'bg-brand-deep/95');
+                navbar.classList.remove('py-4', 'bg-brand-deep/80');
+            } else {
+                navbar.classList.add('py-4', 'bg-brand-deep/80');
+                navbar.classList.remove('py-2', 'glow-effect', 'bg-brand-deep/95');
+            }
+        });
+
+        /* High-Converting Form Submission Protocol (Avoiding Alert completely) */
+        function handleFormSubmission(event) {
+            event.preventDefault();
+            
+            const name = document.getElementById('form-name').value;
+            const email = document.getElementById('form-email').value;
+            const service = document.getElementById('form-service').options[document.getElementById('form-service').selectedIndex].text;
+            const feedback = document.getElementById('form-feedback');
+            const form = document.getElementById('contact-form');
+
+            // Simulate Network Handshake & Processing Latency
+            feedback.className = "mb-6 p-4 rounded-xl text-sm font-medium bg-brand-border/60 text-indigo-300 border border-brand-border animate-pulse";
+            feedback.innerText = "Encrypting digital payload and routing to strategic team...";
+            feedback.classList.remove('hidden');
+
+            setTimeout(() => {
+                feedback.classList.remove('bg-brand-border/60', 'text-indigo-300', 'border-brand-border', 'animate-pulse');
+                feedback.className = "mb-6 p-4 rounded-xl text-sm font-medium bg-green-500/10 text-green-400 border border-green-500/30";
+                feedback.innerHTML = `<i class="fa-solid fa-circle-check mr-2"></i> Transmission Received, <strong>${name}</strong>. Our scaling architects will contact you shortly at <strong>${email}</strong> regarding <em>${service}</em>.`;
+                form.reset();
+            }, 1800);
+        }
+    </script>
+</body>
+</html>
